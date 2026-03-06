@@ -1,0 +1,142 @@
+═══════════════════════════════════════════════════════════════════
+  ENROLLMENT IDs UPDATED - 100 IDs ALLOWED
+  Date: March 6, 2026
+═══════════════════════════════════════════════════════════════════
+
+✅ ALL 100 ENROLLMENT IDs CONFIGURED
+
+═══════════════════════════════════════════════════════════════════
+  ALLOWED ENROLLMENT IDs
+═══════════════════════════════════════════════════════════════════
+
+Range: TS/0000/2022 through TS/0099/2022
+
+Complete List:
+- TS/0000/2022
+- TS/0001/2022
+- TS/0002/2022
+- TS/0003/2022
+- TS/0004/2022
+- TS/0005/2022
+... (continues through)
+- TS/0094/2022
+- TS/0095/2022
+- TS/0096/2022
+- TS/0097/2022
+- TS/0098/2022
+- TS/0099/2022
+
+Total: 100 enrollment IDs
+
+═══════════════════════════════════════════════════════════════════
+  HOW IT WORKS
+═══════════════════════════════════════════════════════════════════
+
+✅ Any of these 100 IDs can register and login
+❌ Any other ID will show "Access Denied"
+
+Registration Flow:
+1. Enter enrollment number (e.g., TS/0050/2022)
+2. If valid → Create password
+3. Create username
+4. Access granted to dashboard
+
+═══════════════════════════════════════════════════════════════════
+  TECHNICAL IMPLEMENTATION
+═══════════════════════════════════════════════════════════════════
+
+File Modified: frontend/js/auth.js
+
+Code:
+```javascript
+const ALLOWED_ENROLLMENTS = Array.from({ length: 100 }, (_, i) => {
+    const num = String(i).padStart(4, '0');
+    return `TS/${num}/2022`;
+});
+```
+
+This generates:
+['TS/0000/2022', 'TS/0001/2022', ... 'TS/0099/2022']
+
+═══════════════════════════════════════════════════════════════════
+  TESTING
+═══════════════════════════════════════════════════════════════════
+
+Test Cases:
+
+✅ Valid IDs (Should Work):
+- TS/0000/2022 → Access Granted
+- TS/0050/2022 → Access Granted
+- TS/0099/2022 → Access Granted
+
+❌ Invalid IDs (Should Fail):
+- TS/0100/2022 → Access Denied
+- TS/2110/2022 → Access Denied (old ID, no longer valid)
+- TS/1234/2022 → Access Denied
+- Any other format → Access Denied
+
+═══════════════════════════════════════════════════════════════════
+  HOW TO TEST
+═══════════════════════════════════════════════════════════════════
+
+1. Refresh browser (Ctrl+F5)
+2. Go to login page
+3. Click "New User / Forgot?"
+4. Try these enrollment numbers:
+
+   Valid Test:
+   - Enter: TS/0000/2022
+   - Should proceed to password creation ✅
+
+   Invalid Test:
+   - Enter: TS/0100/2022
+   - Should show "Access Denied" ❌
+
+═══════════════════════════════════════════════════════════════════
+  ADDING MORE IDs IN FUTURE
+═══════════════════════════════════════════════════════════════════
+
+To add more IDs later:
+
+Option 1: Extend the range
+Change: Array.from({ length: 100 }, ...)
+To:     Array.from({ length: 200 }, ...)
+Result: TS/0000/2022 through TS/0199/2022
+
+Option 2: Add specific IDs
+Add to the array:
+const ALLOWED_ENROLLMENTS = [
+    ...Array.from({ length: 100 }, (_, i) => `TS/${String(i).padStart(4, '0')}/2022`),
+    'TS/2110/2022',  // Add specific IDs
+    'TS/2111/2022',
+];
+
+═══════════════════════════════════════════════════════════════════
+  SECURITY NOTES
+═══════════════════════════════════════════════════════════════════
+
+✅ Only these 100 IDs can register
+✅ Each ID can only register once
+✅ Password required (min 6 chars with special symbols)
+✅ Username required (min 5 chars)
+✅ Session-based authentication
+✅ Secure logout functionality
+
+═══════════════════════════════════════════════════════════════════
+  SUMMARY
+═══════════════════════════════════════════════════════════════════
+
+✅ 100 enrollment IDs configured (TS/0000/2022 to TS/0099/2022)
+✅ Only these IDs can access the system
+✅ All other IDs will be denied
+✅ Ready to use!
+
+═══════════════════════════════════════════════════════════════════
+
+Test it now by refreshing your browser and trying to login
+with any of the allowed enrollment numbers!
+
+═══════════════════════════════════════════════════════════════════
+  JULE AI (Judiciary and Legal AI)
+  "Justice, Simplified."
+═══════════════════════════════════════════════════════════════════

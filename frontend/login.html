@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JULE AI — Lawyer Login</title>
+    <meta name="description" content="Secure login portal for lawyers. JULE AI (Judiciary and Legal AI) legal case intelligence platform." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+        /* ── Multi-Step Login Additions ──────────────────────────── */
+        .step-panel {
+            display: none;
+            animation: fadeSlideIn 0.45s cubic-bezier(.4,0,.2,1) both;
+        }
+        .step-panel.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Step indicator dots */
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+        .step-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(201,168,76,0.25);
+            border: 2px solid rgba(201,168,76,0.4);
+            transition: all 0.35s ease;
+        }
+        .step-dot.active {
+            background: #c9a84c;
+            border-color: #c9a84c;
+            box-shadow: 0 0 10px rgba(201,168,76,0.6);
+            transform: scale(1.25);
+        }
+        .step-dot.done {
+            background: #27ae60;
+            border-color: #27ae60;
+        }
+
+        /* Error / Success messages */
+        .msg-box {
+            padding: 11px 15px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin: 10px 0;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        .msg-box.show { display: flex; }
+        .msg-box.error {
+            background: rgba(231,76,60,0.12);
+            border: 1px solid rgba(231,76,60,0.4);
+            color: #e74c3c;
+        }
+        .msg-box.success {
+            background: rgba(39,174,96,0.12);
+            border: 1px solid rgba(39,174,96,0.4);
+            color: #27ae60;
+        }
+        .msg-box.info {
+            background: rgba(201,168,76,0.12);
+            border: 1px solid rgba(201,168,76,0.4);
+            color: #c9a84c;
+        }
+
+        /* Password strength bar */
+        .pwd-strength-wrap {
+            margin-top: 6px;
+        }
+        .pwd-strength-bar {
+            height: 4px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.08);
+            overflow: hidden;
+            margin-bottom: 4px;
+        }
+        .pwd-strength-fill {
+            height: 100%;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.4s ease, background 0.4s ease;
+        }
+        .pwd-strength-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.45);
+        }
+
+        /* Username hint */
+        .input-hint {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.4);
+            margin-top: 4px;
+            display: block;
+        }
+        .input-hint.ok  { color: #27ae60; }
+        .input-hint.bad { color: #e74c3c; }
+
+        /* Welcome banner */
+        .welcome-badge {
+            text-align: center;
+            padding: 14px;
+            background: rgba(201,168,76,0.08);
+            border: 1px solid rgba(201,168,76,0.25);
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+        .welcome-badge .wb-icon { font-size: 2rem; margin-bottom: 4px; }
+        .welcome-badge .wb-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            color: #c9a84c;
+            font-weight: 700;
+        }
+        .welcome-badge .wb-sub {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 3px;
+        }
+
+        /* Returning-user login form */
+        #returnForm .form-group { margin-bottom: 14px; }
+    </style>
+</head>
+
+<body class="login-page">
+    <!-- NO theme/language toggles on login page -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="bg-overlay"></div>
+
+    <div class="login-wrapper">
+        <div class="login-left">
+            <div class="login-brand">
+                <div class="gavel-icon large">⚖</div>
+                <h1 class="brand-name">JULE AI</h1>
+                <p class="brand-tag">"JUSTICE, SIMPLIFIED."</p>
+            </div>
+            <div class="login-quote">
+                <blockquote>"The law is reason, free from passion."</blockquote>
+                <cite>— Aristotle</cite>
+            </div>
+            <div class="login-features">
+                <div class="lf-item"><span>✅</span> AI-Powered Case Analysis</div>
+                <div class="lf-item"><span>✅</span> Outcome Probability Scoring</div>
+                <div class="lf-item"><span>✅</span> Legal Strategy Generation</div>
+                <div class="lf-item"><span>✅</span> Opponent Simulation</div>
+                <div class="lf-item"><span>🔒</span> Confidential &amp; Encrypted</div>
+            </div>
+        </div>
+
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="shield-icon">🛡</div>
+                    <h2>Secure Lawyer Portal</h2>
+                    <p>Authorized legal professionals only</p>
+                </div>
+
+                <div class="login-notice">
+                    <span>🔒</span> Confidential &amp; Secure Processing — Your session is encrypted
+                </div>
+
+                <!-- Step progress dots (shown for new-user setup) -->
+                <div class="step-dots" id="stepDots" style="display:none;">
+                    <div class="step-dot" id="dot1"></div>
+                    <div class="step-dot" id="dot2"></div>
+                    <div class="step-dot" id="dot3"></div>
+                </div>
+
+                <!-- ══════════════════════════════════════════════
+                     PANEL 0 — Returning User: Username + Password
+                     ══════════════════════════════════════════════ -->
+                <div class="step-panel active" id="panelReturn">
+                    <form class="login-form" id="returnForm" onsubmit="handleReturnLogin(event)">
+                        <div class="form-group">
+                            <label for="retUsername">Username</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">👤</span>
+                                <input type="text" id="retUsername" name="retUsername"
+                                    placeholder="Enter your username" autocomplete="username" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="retPassword">Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔐</span>
+                                <input type="password" id="retPassword" name="retPassword"
+                                    placeholder="Enter your password" autocomplete="current-password" />
+                                <button type="button" class="toggle-pass" onclick="togglePass('retPassword', this)" title="Show/Hide Password">👁</button>
+                            </div>
+                        </div>
+                        <div class="msg-box" id="returnMsg"></div>
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe" checked /> Remember this device
+                            </label>
+                            <a href="#" class="forgot-link" onclick="showEnrollmentEntry(event)">New User / Forgot?</a>
+                        </div>
+                        <button type="submit" class="btn-login-submit" id="returnBtn">
+                            <span class="btn-glow"></span>
+                            <span id="return-btn-text">⚖ Access Legal Dashboard</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ══════════════════════════════════════════════
+                     PANEL 1 — Enrollment Number Entry (new user)
+                     ══════════════════════════════════════════════ -->
+                <div class="step-panel" id="panelEnrollment">
+                    <form class="login-form" id="enrollForm" onsubmit="handleEnrollment(event)">
+                        <div class="form-group">
+                            <label for="enrollmentNo">Enrollment Number</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">⚖</span>
+                                <input type="text" id="enrollmentNo" name="enrollmentNo"
+                                    placeholder="e.g. TS/2110/2022"
+                                    autocomplete="off" />
+                            </div>
+                        </div>
+                        <div class="msg-box" id="enrollMsg"></div>
+                        <button type="submit" class="btn-login-submit" id="enrollBtn">
+                            <span class="btn-glow"></span>
+                            <span id="enroll-btn-text">🔍 Verify Enrollment</span>
+                        </button>
+                        <div style="text-align:center;margin-top:12px;">
+                            <a href="#" class="forgot-link" onclick="showReturnPanel(event)">← Back to Login</a>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ══════════════════════════════════════════════
+                     PANEL 2 — Create Password  (new user step 2)
+                     ══════════════════════════════════════════════ -->
+                <div class="step-panel" id="panelPassword">
+                    <form class="login-form" id="pwdForm" onsubmit="handleCreatePassword(event)">
+                        <div class="welcome-badge">
+                            <div class="wb-icon">🎉</div>
+                            <div class="wb-title">Enrollment Verified!</div>
+                            <div class="wb-sub">Now create a secure password for your account.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="newPwd">Create Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔐</span>
+                                <input type="password" id="newPwd" name="newPwd"
+                                    placeholder="Min 6 chars + special symbol"
+                                    oninput="evalPwdStrength(this.value)"
+                                    autocomplete="new-password" />
+                                <button type="button" class="toggle-pass" onclick="togglePass('newPwd', this)" title="Show/Hide Password">👁</button>
+                            </div>
+                            <div class="pwd-strength-wrap">
+                                <div class="pwd-strength-bar"><div class="pwd-strength-fill" id="pwdFill"></div></div>
+                                <span class="pwd-strength-label" id="pwdStrengthLabel">Enter a password</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPwd">Confirm Password</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🔐</span>
+                                <input type="password" id="confirmPwd" name="confirmPwd"
+                                    placeholder="Re-enter password"
+                                    autocomplete="new-password" />
+                                <button type="button" class="toggle-pass" onclick="togglePass('confirmPwd', this)" title="Show/Hide Password">👁</button>
+                            </div>
+                        </div>
+                        <div class="msg-box" id="pwdMsg"></div>
+                        <button type="submit" class="btn-login-submit" id="pwdBtn">
+                            <span class="btn-glow"></span>
+                            <span id="pwd-btn-text">🔒 Set Password &amp; Continue</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- ══════════════════════════════════════════════
+                     PANEL 3 — Create Username  (new user step 3)
+                     ══════════════════════════════════════════════ -->
+                <div class="step-panel" id="panelUsername">
+                    <form class="login-form" id="userForm" onsubmit="handleCreateUsername(event)">
+                        <div class="welcome-badge">
+                            <div class="wb-icon">👤</div>
+                            <div class="wb-title">Almost There!</div>
+                            <div class="wb-sub">Choose a username for your JULE AI account.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="fullName">Your Full Name</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏛</span>
+                                <input type="text" id="fullName" name="fullName"
+                                    placeholder="Adv. First Last"
+                                    oninput="validateFullName(this.value)"
+                                    autocomplete="name" />
+                            </div>
+                            <span class="input-hint" id="nameHint">At least 5 characters required</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="newUsername">Choose Username</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">⚖</span>
+                                <input type="text" id="newUsername" name="newUsername"
+                                    placeholder="e.g. advocate_riya"
+                                    oninput="validateUsername(this.value)"
+                                    autocomplete="username" />
+                            </div>
+                            <span class="input-hint" id="usernameHint">At least 5 characters required</span>
+                        </div>
+                        <div class="msg-box" id="userMsg"></div>
+                        <button type="submit" class="btn-login-submit" id="userBtn">
+                            <span class="btn-glow"></span>
+                            <span id="user-btn-text">✅ Complete Setup &amp; Enter Dashboard</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="login-footer-note">
+                    <p>🌐 Aligned with UN SDG 16 — Peace, Justice &amp; Strong Institutions</p>
+                    <p>Access restricted to licensed lawyers registered with Bar Council of India</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

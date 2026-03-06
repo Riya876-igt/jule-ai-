@@ -1,0 +1,144 @@
+═══════════════════════════════════════════════════════════════════
+  🔑 FIX API KEY ERROR - QUICK GUIDE
+═══════════════════════════════════════════════════════════════════
+
+ERROR:
+❌ All models failed. Please check your API key and internet connection.
+
+═══════════════════════════════════════════════════════════════════
+  MOST LIKELY CAUSE
+═══════════════════════════════════════════════════════════════════
+
+Your API key is INVALID, EXPIRED, or has RESTRICTIONS.
+
+═══════════════════════════════════════════════════════════════════
+  QUICK FIX (5 MINUTES)
+═══════════════════════════════════════════════════════════════════
+
+STEP 1: Get a Fresh API Key
+────────────────────────────
+1. Open: https://aistudio.google.com/app/apikey
+2. Click "Create API Key"
+3. Select "Create API key in new project"
+4. Copy the key (starts with AIza...)
+
+STEP 2: Test the Key
+────────────────────
+1. Open: API_KEY_DIAGNOSTIC.html (in your browser)
+2. Paste the key in Step 2
+3. Click "Test This Key"
+4. Should show: ✅ API Key is Working!
+
+STEP 3: Save the Key
+────────────────────
+1. Click "Save & Use This Key" button
+2. Open: frontend/js/config.js (in text editor)
+3. Find line: GEMINI_API_KEY: '...'
+4. Replace with your new key
+5. Save file
+6. Refresh browser (Ctrl+F5)
+
+STEP 4: Test CourtMate
+──────────────────────
+1. Open dashboard.html or index.html
+2. Click CourtMate button (bottom right)
+3. Send message: "What is IPC 302?"
+4. Should get response!
+
+═══════════════════════════════════════════════════════════════════
+  IF STILL NOT WORKING
+═══════════════════════════════════════════════════════════════════
+
+ISSUE 1: API Not Enabled
+─────────────────────────
+1. Go to: https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com
+2. Click "Enable"
+3. Wait 2 minutes
+4. Try again
+
+ISSUE 2: API Restrictions
+──────────────────────────
+1. Go to: https://console.cloud.google.com/apis/credentials
+2. Click your API key
+3. Set "Application restrictions" to "None"
+4. Set "API restrictions" to "Don't restrict key"
+5. Click "Save"
+6. Wait 2 minutes
+7. Try again
+
+ISSUE 3: Quota Exceeded
+────────────────────────
+1. Go to: https://console.cloud.google.com/apis/api/generativelanguage.googleapis.com/quotas
+2. Check if exceeded
+3. Wait for reset (daily at midnight UTC)
+4. Or enable billing
+
+ISSUE 4: Network/CORS Error
+────────────────────────────
+If using file:// URLs:
+1. Open terminal/command prompt
+2. Navigate to project folder
+3. Run: python -m http.server 8000
+4. Open: http://localhost:8000
+5. Try again
+
+═══════════════════════════════════════════════════════════════════
+  TOOLS AVAILABLE
+═══════════════════════════════════════════════════════════════════
+
+1. API_KEY_DIAGNOSTIC.html
+   → Interactive tool to test API keys
+   → Shows detailed error messages
+   → Can save keys for testing
+
+2. API_KEY_TROUBLESHOOTING.md
+   → Complete troubleshooting guide
+   → All error messages explained
+   → Step-by-step solutions
+
+3. Browser Console (F12)
+   → See detailed error messages
+   → Check network requests
+   → Debug issues
+
+═══════════════════════════════════════════════════════════════════
+  VERIFICATION
+═══════════════════════════════════════════════════════════════════
+
+You'll know it's working when:
+
+✅ API_KEY_DIAGNOSTIC.html shows "API Key is Working!"
+✅ Browser console shows: "✅ Successfully using model: ..."
+✅ CourtMate responds to messages
+✅ No error messages in chat
+
+═══════════════════════════════════════════════════════════════════
+  IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════════
+
+• API keys are FREE (with limits)
+• Free tier: 60 requests/min, 1500/day
+• Keys start with "AIza"
+• Never share your API key
+• Don't commit keys to Git
+
+═══════════════════════════════════════════════════════════════════
+  NEED MORE HELP?
+═══════════════════════════════════════════════════════════════════
+
+1. Read: API_KEY_TROUBLESHOOTING.md (detailed guide)
+2. Open: API_KEY_DIAGNOSTIC.html (test tool)
+3. Check: Browser console (F12) for errors
+4. Visit: https://ai.google.dev/docs (official docs)
+
+═══════════════════════════════════════════════════════════════════
+
+TL;DR:
+1. Get new key: https://aistudio.google.com/app/apikey
+2. Test it: Open API_KEY_DIAGNOSTIC.html
+3. Save it: Update frontend/js/config.js
+4. Done!
+
+═══════════════════════════════════════════════════════════════════
+  JULE AI (Judiciary and Legal AI)
+═══════════════════════════════════════════════════════════════════
